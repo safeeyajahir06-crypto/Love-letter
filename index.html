@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#000;
+  font-family:Poppins,sans-serif;
+}
+
+/* Envelope */
+.envelope{
+  width:320px;
+  height:200px;
+  background:#ff4d79;
+  position:relative;
+  cursor:pointer;
+  border-radius:14px;
+  overflow:hidden;
+}
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ff6f91;
+  clip-path:polygon(0 0,100% 0,50% 50%);
+  transition:0.6s;
+}
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+.text{
+  color:white;
+  text-align:center;
+  margin-top:80px;
+  font-size:18px;
+}
+
+/* Card */
+.card{
+  display:none;
+  background:#ffd6e3;
+  width:360px;
+  padding:20px;
+  border-radius:18px;
+  text-align:center;
+}
+.card.show{display:block}
+
+/* Letter */
+.letter{
+  margin-top:15px;
+  background:white;
+  padding:15px;
+  border-radius:14px;
+  max-height:260px;
+  overflow-y:auto;
+  font-family:Pacifico,cursive;
+  text-align:left;
+  line-height:1.6;
+}
+
+/* Button */
+button{
+  margin-top:12px;
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:#ff3b6b;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Scott_Holmes/Happy_Music/Scott_Holmes_-_04_-_Happy_Whistling_Ukulele.mp3">
+</audio>
+
+<!-- ENVELOPE -->
+<div class="envelope" onclick="openEnvelope()">
+  <div class="flap"></div>
+  <div class="text">Tap to Open 💌</div>
+</div>
+
+<!-- CARD -->
+<div class="card" id="card">
+  <h3>Something for You 💖</h3>
+
+  <div class="letter">
+    <p>
+      My love ❤️,<br><br>
+      This little letter is made only for you.  
+      Every smile of yours means the world to me.  
+      No matter where life takes us, my heart always chooses you.<br><br>
+      Forever yours 💕<br>
+      — Me
+    </p>
+  </div>
+
+  <button onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+</div>
+
+<script>
+function openEnvelope(){
+  document.querySelector(".envelope").classList.add("open");
+  setTimeout(()=>{
+    document.querySelector(".envelope").style.display="none";
+    document.getElementById("card").classList.add("show");
+    document.getElementById("music").play();
+  },600);
+}
+
+function shareWhatsApp(){
+  const link = window.location.href;
+  const text = "Someone made this for you ❤️\n" + link;
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+}
+</script>
+
+</body>
+</html>
